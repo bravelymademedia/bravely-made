@@ -111,19 +111,60 @@ ${name}`
 
 const filmCards = Array.from(document.querySelectorAll(".film-card"));
 const loadMoreButton = document.querySelector("[data-load-more]");
+const filterBar = document.querySelector("[data-film-filters]");
 const filmsPerPage = 7;
 
 let visibleFilmCount = filmsPerPage;
+let activeCategory = "All";
+
+// Each card's category is the label above its title (Narrative, Documentary...).
+function filmCategory(card) {
+  const label = card.querySelector(".film-details p");
+  return label ? label.textContent.trim() : "";
+}
 
 function updateVisibleFilms() {
-  filmCards.forEach((card, index) => {
-    card.hidden = index >= visibleFilmCount;
+  const matchingCards = filmCards.filter(
+    (card) => activeCategory === "All" || filmCategory(card) === activeCategory
+  );
+
+  filmCards.forEach((card) => {
+    const position = matchingCards.indexOf(card);
+    card.hidden = position === -1 || position >= visibleFilmCount;
   });
 
   if (loadMoreButton) {
-    const hasMoreFilms = visibleFilmCount < filmCards.length;
-    loadMoreButton.hidden = !hasMoreFilms;
+    loadMoreButton.hidden = visibleFilmCount >= matchingCards.length;
   }
+}
+
+// Build one filter button per category, in the order the films appear,
+// so a new category (for example, Music Video) gets a button automatically.
+const categories = [...new Set(filmCards.map(filmCategory).filter(Boolean))];
+
+if (filterBar && categories.length > 1) {
+  ["All", ...categories].forEach((category) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "film-filter";
+    button.textContent = category;
+    button.setAttribute("aria-pressed", String(category === activeCategory));
+
+    button.addEventListener("click", () => {
+      activeCategory = category;
+      visibleFilmCount = filmsPerPage;
+
+      filterBar.querySelectorAll(".film-filter").forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+
+      updateVisibleFilms();
+    });
+
+    filterBar.append(button);
+  });
+
+  filterBar.hidden = false;
 }
 
 if (loadMoreButton) {

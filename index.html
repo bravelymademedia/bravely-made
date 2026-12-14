@@ -295,6 +295,14 @@
           </p>
         </div>
 
+        <div
+          class="film-filters"
+          role="group"
+          aria-label="Filter films by type"
+          data-film-filters
+          hidden
+        ></div>
+
         <div class="film-grid">
 
           <!-- VIDEO: JOURNEYS OF HOPE -->
@@ -339,17 +347,8 @@
 
           <!-- VIDEO: UNEARTHED -->
           <!--
-            Full Unearthed film.
-            This is separate from the Unearthed Trailer above.
-
-            Video link is not available yet.
-            Upload the manual thumbnail as:
-            assets/unearthed-full.png
-
-            Later, replace:
-            data-video=""
-
-            with the real YouTube or Vimeo embed URL.
+            Full Unearthed film. Its trailer plays from the
+            "Trailer" link under the title instead of its own card.
           -->
           <article class="film-card reveal">
             <button
@@ -376,26 +375,31 @@
             <div class="film-details">
               <p>Narrative</p>
               <h3>Unearthed</h3>
-              <a
-                href="https://www.youtube.com/watch?v=Y58F71BQxo4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Watch film ↗
-              </a>
+              <div class="film-links">
+                <button
+                  class="trailer-link"
+                  type="button"
+                  data-video="https://www.youtube.com/embed/mw2DSrNV6tY?autoplay=1"
+                  data-title="Unearthed Trailer"
+                >
+                  Trailer ▶
+                </button>
+                <a
+                  href="https://www.youtube.com/watch?v=Y58F71BQxo4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch film ↗
+                </a>
+              </div>
             </div>
           </article>
 
           <!-- VIDEO: HAZARD -->
           <!--
-            Video link is not available yet.
-            Upload the manual thumbnail as:
-            assets/hazard.png
-
-            Later, replace:
-            data-video=""
-
-            with the real YouTube or Vimeo embed URL.
+            Hazard full film. When the teaser trailer is on YouTube,
+            add a "Trailer" button inside film-links, the same way
+            as the Unearthed card (thumbnail: assets/hazard-teaser.png).
           -->
           <article class="film-card reveal">
             <button
@@ -422,13 +426,15 @@
             <div class="film-details">
               <p>Narrative</p>
               <h3>Hazard</h3>
-              <a
-                href="https://www.youtube.com/watch?v=kKewvudua8A"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Watch film ↗
-              </a>
+              <div class="film-links">
+                <a
+                  href="https://www.youtube.com/watch?v=kKewvudua8A"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch film ↗
+                </a>
+              </div>
             </div>
           </article>
 
@@ -592,85 +598,6 @@
             </div>
           </article>
 
-          <!-- VIDEO: UNEARTHED TRAILER -->
-          <article class="film-card reveal">
-            <button
-              class="film-poster"
-              type="button"
-              data-video="https://www.youtube.com/embed/mw2DSrNV6tY?autoplay=1"
-              data-title="Unearthed Trailer"
-              aria-label="Play Unearthed Trailer"
-            >
-              <img
-                src="assets/unearthed.jpg"
-                alt="Unearthed Trailer by Daniel Bergeson"
-                loading="lazy"
-              >
-
-              <span
-                class="play-button"
-                aria-hidden="true"
-              >
-                ▶
-              </span>
-
-              <span class="runtime">
-                00:31
-              </span>
-            </button>
-
-            <div class="film-details">
-              <p>Narrative</p>
-              <h3>Unearthed Trailer</h3>
-              <a
-                href="https://www.youtube.com/watch?v=mw2DSrNV6tY"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Watch film ↗
-              </a>
-            </div>
-          </article>
-
-          <!-- VIDEO: HAZARD TEASER TRAILER -->
-          <!--
-            Video link is not available yet.
-            Upload the manual thumbnail as:
-            assets/hazard-teaser.png
-
-            Later, replace:
-            data-video=""
-
-            with the real YouTube or Vimeo embed URL.
-          -->
-          <article class="film-card reveal">
-            <button
-              class="film-poster"
-              type="button"
-              data-video=""
-              data-title="Hazard Teaser Trailer"
-              aria-label="Play Hazard Teaser Trailer"
-            >
-              <img
-                src="assets/hazard-teaser.png"
-                alt="Hazard Teaser Trailer by After Hours Pictures"
-                loading="lazy"
-              >
-
-              <span
-                class="play-button"
-                aria-hidden="true"
-              >
-                ▶
-              </span>
-            </button>
-
-            <div class="film-details">
-              <p>Narrative</p>
-              <h3>Hazard Teaser Trailer</h3>
-              <span>Watch film ↗</span>
-            </div>
-          </article>
 
           <!-- VIDEO: I KNOW YOU DIDN'T ASK FOR THIS — TEASER -->
           <article class="film-card reveal">
